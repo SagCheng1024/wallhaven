@@ -1,0 +1,3 @@
+provider: generic
+url: https://www.baidu.com/
+updaterCacheDirName: wallhaven-updater

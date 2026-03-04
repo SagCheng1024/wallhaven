@@ -1,0 +1,5 @@
+dist
+dist_electron
+node_modules
+logs
+.vite_cache

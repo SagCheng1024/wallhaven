@@ -1,0 +1,99 @@
+{
+  "name": "wallhaven",
+  "private": true,
+  "version": "1.0.0",
+  "main": "electron/Main.js",
+  "scripts": {
+    "kill:5173": "node -e \"const cp=require('child_process');let out='';try{out=cp.execSync('netstat -ano',{encoding:'utf8'});}catch(e){}const pids=[...new Set(out.split(/\\r?\\n/).filter(l=>l.includes(':5173')&&/LISTENING/.test(l)).map(l=>l.trim().split(/\\s+/).pop()).filter(Boolean))];for(const pid of pids){try{cp.execSync('taskkill /PID '+pid+' /F',{stdio:'ignore'});console.log('killed pid',pid);}catch(e){}}console.log('port 5173 cleared');\"",
+    "predev": "node -e \"const fs=require('fs');try{fs.rmSync('.vite_cache',{recursive:true,force:true});}catch(e){};try{fs.mkdirSync('.vite_cache',{recursive:true});}catch(e){};console.log('vite cache reset');\"",
+    "dev": "cross-env NODE_ENV=development vite",
+    "build": "vite build",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint \"src/**/*.{js,vue}\"",
+    "lint:css": "stylelint \"src/App.vue\" \"src/components/**/*.vue\" \"src/views/**/*.vue\"",
+    "format": "prettier --write \"**/*.{js,vue,css,scss,md,json}\"",
+    "format:check": "prettier --check \"**/*.{js,vue,css,scss,md,json}\"",
+    "preview": "vite preview",
+    "cz": "git add . && cz",
+    "electron": "wait-on tcp:5173 && set ELECTRON_RUN_AS_NODE=&& cross-env NODE_ENV=development electron .",
+    "electron:serve": "npm run kill:5173 && concurrently -k \"npm run dev\" \"npm run electron\"",
+    "electron:build": "vite build && electron-builder --win --x64",
+    "release": "vite build && electron-builder --win --x64 -p always"
+  },
+  "build": {
+    "appId": "www.wallhaven.cc",
+    "productName": "wallhaven",
+    "asar": true,
+    "compression": "maximum",
+    "copyright": "Copyright © 2026 <SagCheng1024>",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://www.baidu.com/"
+      }
+    ],
+    "win": {
+      "icon": "./src/assets/logo/logo.ico",
+      "artifactName": "${productName}_Setup_${version}.${ext}",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "dist/**/*",
+      "electron/Main.js",
+      "electron/Preload.js",
+      "electron/wallhaven.js",
+      "electron/updater.js",
+      "electron/logger.js",
+      "electron/common/**/*.cjs",
+      "electron/libs/**/*.js",
+      "electron/app.png",
+      "electron/logo.ico",
+      "!**/*.map",
+      "!**/*.md"
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist_electron"
+    }
+  },
+  "dependencies": {
+    "axios": "^0.26.1",
+    "electron-log": "^4.4.7",
+    "electron-updater": "^6.1.1",
+    "element-plus": "^2.1.4",
+    "iconv-lite": "^0.6.3",
+    "image-size": "^1.0.1",
+    "vue": "^3.2.25",
+    "vue-router": "^4.0.14"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^21.0.0",
+    "@vitejs/plugin-vue": "^2.2.0",
+    "commitizen": "^4.3.0",
+    "commitlint": "^19.3.0",
+    "concurrently": "^7.4.0",
+    "cross-env": "^7.0.3",
+    "crypto-js": "^4.1.1",
+    "cz-customizable": "^7.2.1",
+    "electron": "^19.1.9",
+    "electron-builder": "^22.14.13",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-vue": "^9.33.0",
+    "postcss": "^8.5.6",
+    "postcss-html": "^1.8.0",
+    "prettier": "^3.6.2",
+    "sass": "^1.86.0",
+    "stylelint": "15.11.0",
+    "stylelint-config-recommended": "13.0.0",
+    "stylelint-config-standard": "34.0.0",
+    "vite": "^2.8.0",
+    "wait-on": "^6.0.1"
+  }
+}
