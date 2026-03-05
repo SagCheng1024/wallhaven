@@ -8,77 +8,18 @@
 - 用户文档: [README.user.md](./README.user.md)
 - 贡献指南: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
-## 页面预览（持续更新中）
-
-### 在线壁纸页
-
-![在线壁纸截图](./docs/screenshots/online.png)
-
-### 下载中心
-
-![下载中心截图](./docs/screenshots/download.png)
-
-### 设置页
-
-![设置页截图](./docs/screenshots/setting.png)
-
-## 项目特性
-
-- 在线壁纸检索
-- 支持关键词、分类、纯净度、分辨率、比例、颜色、排序等筛选
-- 无限滚动加载与大图预览
-- 一键设为桌面壁纸
-- 下载中心
-- 下载任务管理（等待/下载中/暂停/恢复/取消）
-- 下载完成记录（本地持久化）
-- 本地壁纸列表
-- 从下载目录读取本地图片并分页展示
-- 本地图片删除、预览、设为壁纸
-- 壁纸切换与系统集成
-- 在线/本地两种切换模式
-- 定时自动切换（含自定义分钟）
-- 开机自启动、托盘操作（上一张/下一张/退出）
-- 支持多种填充模式（填充/适应/拉伸/平铺/居中/跨区）
-- 网络与可用性
-- 支持应用内网络代理（http/socks）
-- 支持 API 切换与鉴权参数
-- 支持应用自动更新（electron-updater）
-- 日志输出到本地 `logs/`
-- 支持日志级别设置（error/warn/info/debug，开发默认 debug，打包默认 info）
-- 支持日志保存时间设置（7/15/30/自定义天数）与立即清理日志
-- 统一 IPC 回包结构（`success/code/type/msg/data`）与错误提示规范
-
-## 功能实现状态（持续更新中）
-
-### 已实现
-
-- 预览壁纸
-- 本地壁纸列表（分页）
-- 一键切换壁纸（全部屏幕）
-- 指定屏幕切换壁纸
-- 一键下载壁纸
-- 下载任务管理（等待/下载中/暂停/恢复/取消/完成记录）
-
-### 部分实现
-
-- 在线/本地定时切换壁纸（顺序、随机）
-  - 已实现：在线/本地定时切换、顺序切换（上一张/下一张）
-  - 未完整实现：独立的“随机切换策略”（当前在线检索支持 `sorting=random`，但不等同于统一随机切换模式）
-
-### 未实现
-
-- 支持 Mac
-  - 当前主进程实现依赖 Windows 注册表等 Windows 能力
-- 支持在线收藏夹功能
-  - 当前支持“按收藏数排序”，但未实现账号收藏夹列表、收藏/取消收藏等完整收藏夹功能
-- 动态壁纸
-  - 当前仅支持静态图片壁纸（jpg/png/bmp/gif 文件作为静态图处理）
-
 ## 运行环境
 
 - 操作系统: `Windows`
 - Node.js: 建议 `>=16`
 - npm: 建议 `>=8`
+
+## 快速上手 🤗
+
+直接使用打包好的程序：
+
+- [蓝奏云密码6666](https://wwbmf.lanzoul.com/b019vprvyf)
+- [Release](https://github.com/SagCheng1024/wallhaven/releases)
 
 ## 快速开始
 
@@ -117,14 +58,14 @@ npm run lint
 # 仅 JS/Vue 检查
 npm run lint:js
 
-# 仅样式检查（App/组件/页面）
-npm run lint:css
+# 仅样式检查（含 .css/.scss/.vue）
+npm run lint:style
 
-# 自动格式化
+# 仅格式检查（不改文件）
+npm run lint:format
+
+# 自动格式化（JS/Vue/CSS/SCSS/JSON/MD）
 npm run format
-
-# 格式检查（不改文件）
-npm run format:check
 
 # 打包渲染进程资源
 npm run build
@@ -147,6 +88,68 @@ npm run release
 - 启用 `asar: true`
 - `build.files` 使用精确白名单（仅打包运行所需 `electron/*` 文件）
 
+## 页面预览（持续更新中）
+
+### 在线壁纸页
+
+![在线壁纸截图](./docs/screenshots/online.png)
+
+### 下载中心
+
+![下载中心截图](./docs/screenshots/download.png)
+
+### 设置页
+
+![设置页截图](./docs/screenshots/setting.png)
+
+## 项目特性
+
+- 在线壁纸检索
+- 支持关键词、分类、纯净度、分辨率、比例、颜色、排序等筛选
+- 一键设为桌面壁纸
+- 下载中心
+- 下载任务管理（等待/下载中/暂停/恢复/取消）
+- 下载完成记录（本地持久化）
+- 本地壁纸列表
+- 从下载目录读取本地图片并分页展示
+- 本地图片删除、预览、设为壁纸
+- 壁纸切换与系统集成
+- 在线/本地两种切换模式
+- 定时自动切换（含自定义分钟）
+- 开机自启动、托盘操作（上一张/下一张/退出）
+- 支持多种填充模式（填充/适应/拉伸/平铺/居中/跨区）
+- 网络与可用性
+- 支持应用内网络代理（http/socks）
+- 支持 API 切换与鉴权参数
+- 支持应用自动更新（electron-updater）
+- 支持更新包目录管理（打开目录、清理更新包）
+- 日志输出到本地 `logs/`
+- 支持日志级别设置（error/warn/info/debug，开发默认 debug，打包默认 info）
+- 支持日志保存时间设置（7/15/30/自定义天数）与立即清理日志
+- 统一 IPC 回包结构（`success/code/type/msg/data`）与错误提示规范
+- 新增最小 i18n 字典能力（默认中文，支持按 key 取文案）
+- 新增 `services` 分层，页面层优先调用业务服务而非直接 IPC/API
+
+## 功能实现状态（持续更新中）
+
+### 已实现
+
+- 预览壁纸
+- 本地壁纸列表（分页）
+- 一键切换壁纸（全部屏幕）
+- 指定屏幕切换壁纸
+- 一键下载壁纸
+- 下载任务管理（等待/下载中/暂停/恢复/取消/完成记录）
+
+### 未实现
+
+- 支持 Mac
+  - 当前主进程实现依赖 Windows 能力
+- 支持在线收藏夹功能
+  - 当前支持“按收藏数排序”，但未实现账号收藏夹列表、收藏/取消收藏等完整收藏夹功能
+- 动态壁纸
+  - 当前仅支持静态图片壁纸（jpg/png/bmp/gif 文件作为静态图处理）
+
 ## 目录结构
 
 ```text
@@ -168,16 +171,32 @@ wallhaven-electron/
 │  │  ├─ download-list.vue       # 下载中心
 │  │  ├─ setting.vue             # 设置页
 │  │  └─ about-info.vue          # 关于页
-│  ├─ statics/js/
-│  │  ├─ ipcRenderer.js          # IPC 调用封装
-│  │  ├─ wallhavenApi.js         # 页面 API 调用入口
-│  │  ├─ download.js             # 下载相关 IPC 封装
-│  │  └─ update.js               # 更新消息监听
+│  ├─ services/
+│  │  ├─ ipc-renderer-service.js # 通用 IPC 调用封装
+│  │  ├─ wallhaven-api-bridge.js # 页面 API 调用桥接
+│  │  ├─ download-ipc-service.js # 下载相关 IPC 封装
+│  │  ├─ update-ipc-service.js   # 更新消息监听
+│  │  ├─ wallpaper-service.js    # 壁纸业务服务层（在线/本地/多屏）
+│  │  ├─ config-service.js       # 设置页业务服务层（配置/日志/目录）
+│  │  └─ download-service.js     # 下载页业务服务层（打开文件位置）
+│  ├─ locales/
+│  │  ├─ zh-cn.js                # 中文文案字典
+│  │  └─ index.js                # 最小 i18n 能力（$t）
 │  ├─ apis/wallhaven.js          # 壁纸查询 API
+│  ├─ assets/css/base/           # 基础全局样式
+│  │  └─ design-system.css       # 设计 tokens 与基础组件统一样式（Button/Input/Select/Modal/Card）
+│  ├─ assets/css/pages/          # 页面级样式
+│  ├─ assets/css/vendor/         # 第三方样式（如字体图标）
+│  ├─ assets/icons/              # 组件图标资源
+│  ├─ assets/img/                # 页面图片资源
+│  ├─ assets/webfonts/           # 字体文件
+│  ├─ utils/date.js              # 日期格式工具
+│  ├─ utils/format-storage.js    # 本地存储与展示格式工具
 │  ├─ utils/request.js           # axios 实例与拦截器
 │  ├─ router/index.js            # 路由
 │  └─ App.vue                    # 主界面与下载状态汇总
 ├─ build/                        # 构建资源
+├─ docs/
 ├─ dist/                         # Vite 构建产物
 ├─ dist_electron/                # Electron 打包输出
 ├─ logs/                         # 运行日志
@@ -198,7 +217,7 @@ wallhaven-electron/
 
 开发环境代理见 `vite.config.js`：
 
-- `/serviceWallpaper -> http://test`
+- `/proxy -> http://test`
 
 ### 2) 设置页配置项
 
@@ -211,15 +230,17 @@ wallhaven-electron/
 - 开机自启动
 - 日志级别
 - 日志保存时间与立即清理日志
+- 更新包管理（打开更新包目录、清理更新包）
 - 网络代理
 - API Key / 授权码
-- API Key
 
 ### 3) 自动更新
 
 - 更新配置来源：`dev-app-update.yml` 与 `package.json > build.publish`
 - 更新事件在渲染进程展示弹窗与下载进度
 - 当前默认关闭自动检测更新（可在 `electron/Main.js` 中将 `ENABLE_AUTO_UPDATE` 改为 `true` 重新开启）
+- 更新安装包会额外拷贝到安装目录：`<安装目录>/update/<版本号>/`
+- 可在设置页「系统设置」中打开更新包目录或清理更新包（清理操作含二次确认）
 
 ### 4) 日志
 
@@ -257,7 +278,7 @@ wallhaven-electron/
 - 在线壁纸页 `online-wallpaper.vue`
 - 下载中心 `download-list.vue`
 - 设置页 `setting.vue`
-- 预览组件 `img_preview.vue`
+- 预览组件 `img-preview.vue`
 
 ## 常见问题
 
